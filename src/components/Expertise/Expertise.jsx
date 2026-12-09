@@ -1,10 +1,9 @@
 import { useState } from 'react'
 import './Expertise.css'
 import PixelHeading from '../PixelHeading/PixelHeading.jsx'
-import { index } from '../WorkIndex/workIndex.data.js'
 import { intro, blocks, usedIn } from './expertise.data.js'
 
-const refsFor = (tag) => [...(usedIn[tag] ?? []), ...index.filter((r) => r.tags.includes(tag)).map((r) => `${r.no} ${r.name}`)]
+const refsFor = (tag) => usedIn[tag] ?? []
 
 // 03 — Möbius-style indexed blocks. Each tag cross-references the work that used it.
 export default function Expertise() {

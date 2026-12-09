@@ -1,0 +1,16 @@
+.lg { width: min(1060px, 100%); display: grid; gap: 14px; }
+.lg-top { display: flex; justify-content: space-between; align-items: end; gap: 16px; }
+.lg-bal { font-size: clamp(40px, 6vw, 84px); font-weight: 600; letter-spacing: -0.04em; line-height: 0.9; font-variant-numeric: tabular-nums; }
+.lg-bal small { display: block; font: 400 11px var(--mono); letter-spacing: 0.06em; color: rgba(255, 255, 255, 0.55); margin-bottom: 10px; }
+.lg-state { font-size: 11px; text-align: right; color: rgba(255, 255, 255, 0.6); }
+.lg svg { width: 100%; height: auto; overflow: visible; }
+.lg-grid { stroke: rgba(255, 255, 255, 0.08); }
+.lg-line { fill: none; stroke: var(--white); stroke-width: 2; vector-effect: non-scaling-stroke; }
+.lg-dot { fill: var(--white); }
+.lg-rej { fill: #000; stroke: var(--white); stroke-dasharray: 2 2; }
+.lg-lbl { font: 400 11px var(--mono); fill: rgba(255, 255, 255, 0.75); letter-spacing: 0.02em; }
+.lg-cut { stroke: var(--white); stroke-dasharray: 4 4; }
+.lg-pay { fill: var(--signal); }
+.lg-axis { font: 400 10px var(--mono); fill: rgba(255, 255, 255, 0.45); }
+.lg-log { display: flex; gap: 8px; flex-wrap: wrap; font-size: 10px; color: rgba(255, 255, 255, 0.5); }
+.lg-log span { padding: 4px 8px; border: 1px solid rgba(255, 255, 255, 0.16); border-radius: 6px; }

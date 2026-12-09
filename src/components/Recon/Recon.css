@@ -1,0 +1,24 @@
+.rc { width: min(1060px, 100%); display: grid; gap: 10px; }
+.rc-head, .rc-row { display: grid; grid-template-columns: 1fr 200px 1fr; align-items: center; gap: 16px; }
+.rc-head { font-size: 11px; color: rgba(255, 255, 255, 0.55); padding-bottom: 6px; }
+.rc-head > :nth-child(2) { text-align: center; }
+.rc-cell { padding: 14px 16px; border: 1px solid rgba(255, 255, 255, 0.22); border-radius: 10px; display: flex; justify-content: space-between; gap: 12px; font-size: 13px; transition: border-color 0.4s, opacity 0.4s; }
+.rc-cell b { font-weight: 600; font-size: 15px; letter-spacing: -0.01em; }
+.rc-link { position: relative; height: 1px; background: rgba(255, 255, 255, 0.12); }
+.rc-link i { position: absolute; inset: 0; background: var(--white); transform: scaleX(0); transform-origin: left; transition: transform 0.5s var(--ease-out); }
+.rc-tag { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); padding: 4px 9px; border-radius: 999px; background: #000; border: 1px solid rgba(255, 255, 255, 0.3); font-size: 10px; white-space: nowrap; opacity: 0; transition: opacity 0.4s; }
+.rc-row.is-on .rc-link i { transform: scaleX(1); }
+.rc-row.is-on .rc-tag { opacity: 1; }
+.rc-row.is-on .rc-cell { border-color: var(--white); }
+.rc-row:not(.is-on) .rc-cell { opacity: 0.5; }
+.rc-row.is-exc.is-on .rc-link i { background: none; border-top: 1px dashed var(--white); }
+.rc-row.is-exc.is-on .rc-tag { background: var(--white); color: #000; }
+.rc-row.is-exc .rc-cell:last-child { border-style: dashed; color: rgba(255, 255, 255, 0.55); }
+.rc-why { font-size: 10px; color: rgba(255, 255, 255, 0.5); }
+.rc-foot { display: flex; justify-content: space-between; padding-top: 12px; border-top: 1px solid rgba(255, 255, 255, 0.16); font-size: 11px; }
+.rc-foot i { display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: var(--signal); margin-right: 8px; }
+@media (max-width: 760px) {
+  .rc-head, .rc-row { grid-template-columns: 1fr 64px 1fr; gap: 8px; }
+  .rc-cell { flex-direction: column; padding: 10px; font-size: 11px; }
+  .rc-why { display: none; }
+}

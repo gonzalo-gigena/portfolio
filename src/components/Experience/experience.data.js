@@ -36,7 +36,7 @@ export const jobs = [
 
 export const record = [
   { k: 'Education', v: 'Licenciatura in Computer Science, FaMAF — Universidad Nacional de Córdoba, 2017–2024.' },
-  { k: 'Thesis', v: 'Computer Vision Methods for Satellite Pose Estimation (index 03).' },
+  { k: 'Thesis', v: 'Computer Vision Methods for Satellite Pose Estimation.' },
   { k: 'Competitive programming', v: 'ICPC South America Regional 2019–2021 · Torneo Argentino de Programación 2018–2020.' },
   { k: 'Teaching', v: 'Associate Teacher, UNC, 2019: algorithms and data structures in C++.' },
   { k: 'Languages', v: 'Spanish (native) · English C1 · German C1.' },

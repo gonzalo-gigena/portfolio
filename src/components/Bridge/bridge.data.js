@@ -3,7 +3,7 @@ export const bridge = {
   id: 'bridge',
   title: ['Bridge', 'Monitoring'],
   line: 'Observability for blockchain bridge infrastructure: validator health, SLA monitoring and the integrations that raise the alarm.',
-  meta: 'Project 02 / 08 · Nexus · Bridge infrastructure · Validator health · SLA monitoring · 2026—now',
+  meta: 'Project 02 / 06 · Nexus · Bridge infrastructure · Validator health · SLA monitoring · 2026—now',
   note: 'Illustration · simulated states · not live data',
 }
 

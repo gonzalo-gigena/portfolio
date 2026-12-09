@@ -1,0 +1,19 @@
+.jd { width: min(1000px, 100%); display: grid; gap: 14px; }
+.jd svg { width: 100%; height: auto; overflow: visible; }
+.jd-edge { stroke: rgba(255, 255, 255, 0.18); stroke-width: 1.2; transition: stroke 0.4s; }
+.jd-edge.is-on { stroke: rgba(255, 255, 255, 0.75); }
+.jd-node rect { fill: #0b0b0b; stroke: rgba(255, 255, 255, 0.28); stroke-width: 1; transition: stroke 0.3s; }
+.jd-name { font: 600 15px var(--sans); fill: rgba(255, 255, 255, 0.5); letter-spacing: -0.01em; }
+.jd-st { font: 400 10px var(--mono); fill: rgba(255, 255, 255, 0.45); letter-spacing: 0.06em; text-transform: uppercase; }
+.jd-node:not(.is-q) .jd-name { fill: var(--white); }
+.jd-node.is-run rect { stroke: var(--white); stroke-width: 2; }
+.jd-node.is-run .jd-ring { fill: none; stroke: var(--white); animation: jd-pulse 1.2s ease-out infinite; transform-box: fill-box; transform-origin: center; }
+.jd-node.is-ok rect { stroke: rgba(255, 255, 255, 0.7); }
+.jd-node.is-ok .jd-dot { fill: var(--signal); }
+.jd-node.is-fail rect, .jd-node.is-wait rect { stroke: var(--white); stroke-dasharray: 4 3; }
+.jd-node.is-fail .jd-st { fill: var(--white); }
+@keyframes jd-pulse { from { opacity: 0.8; transform: scale(1); } to { opacity: 0; transform: scale(1.5); } }
+.jd-foot { display: flex; justify-content: space-between; gap: 16px; padding-top: 12px; border-top: 1px solid rgba(255, 255, 255, 0.16); font-size: 11px; }
+.jd-legend { display: flex; gap: 14px; color: rgba(255, 255, 255, 0.5); }
+@media (prefers-reduced-motion: reduce) { .jd-ring { animation: none; } }
+@media (max-width: 760px) { .jd-legend { display: none; } }

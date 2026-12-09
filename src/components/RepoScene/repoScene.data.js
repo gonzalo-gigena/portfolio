@@ -1,0 +1,48 @@
+// Pinned GitHub repos (github.com/gonzalo-gigena), each as a scene like the lakehouse.
+// Copy from each repo's README; `diagram` names the component drawn in the second layer.
+export const repoScenes = [
+  {
+    id: 'reconciliation',
+    diagram: 'Recon',
+    layer: 'Matching',
+    title: ['Reconciliation', 'Engine'],
+    line: 'Matches internal payment events from Kafka against provider settlement files, at millions of transactions a day. Differences become exceptions, never guesses.',
+    meta: 'Project 03 / 06 · Open source · Rust · PostgreSQL · Kafka · 2026',
+    href: 'https://github.com/gonzalo-gigena/reconciliation-engine',
+    fig: 'Fig. 04 — One reconciliation group',
+    caption: 'Every write and its outbox message commit in one transaction; a worker that lost its lease cannot commit, because its fencing token is stale.',
+  },
+  {
+    id: 'moneta',
+    diagram: 'Ledger',
+    layer: 'Ledger',
+    title: ['Moneta', 'Ledger'],
+    line: 'An insert-only ledger in Rust: each company’s balance derived from an ordered Kafka log, with a daily payout at the 01:00 UTC cutoff.',
+    meta: 'Project 04 / 06 · Open source · Rust · PostgreSQL · Kafka · 2026',
+    href: 'https://github.com/gonzalo-gigena/moneta-ledger',
+    fig: 'Fig. 05 — A company’s day',
+    caption: 'Every balance and every payout is derived from the ledger; nothing is updated in place. Chaos tests kill and pause parts of the stack, then check the books.',
+  },
+  {
+    id: 'jobqueue',
+    diagram: 'JobDag',
+    layer: 'Workflow',
+    title: ['Job', 'Queue'],
+    line: 'A job queue and workflow engine with Postgres as the only stateful service: retries, cron, DAG workflows and a live dashboard.',
+    meta: 'Project 05 / 06 · Open source · Go · PostgreSQL · TypeScript SDK · 2026',
+    href: 'https://github.com/gonzalo-gigena/job-queue',
+    fig: 'Fig. 06 — A workflow run',
+    caption: 'Delivery is at-least-once, with leases and heartbeats; a chaos test proves no job is lost. Cron runs on a leader-elected scheduler that fails over in about a second.',
+  },
+  {
+    id: 'observability',
+    diagram: 'IngestStream',
+    layer: 'Ingest',
+    title: ['Logs &', 'Metrics'],
+    line: 'A self-hosted logs and metrics pipeline: ingest, store, search and alert. Phase one, ingest into NATS JetStream, is built; the rest is planned.',
+    meta: 'Project 06 / 06 · Open source · Go · NATS JetStream · ClickHouse · 2026—now',
+    href: 'https://github.com/gonzalo-gigena/observability',
+    fig: 'Fig. 07 — One ingest request',
+    caption: 'Logs and metrics arrive as NDJSON over HTTP, are validated line by line and land in JetStream. Storage, search and alerts are the next phases.',
+  },
+]
