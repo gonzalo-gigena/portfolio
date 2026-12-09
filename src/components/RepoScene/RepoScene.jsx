@@ -14,7 +14,7 @@ const DIAGRAMS = { Recon, Ledger, JobDag, IngestStream }
 // A pinned repo as a two-layer scene: title → its own diagram, scrubbed by scroll (t: 0 → 1).
 export default function RepoScene({ p }) {
   const [t, setT] = useState(0)
-  const onProgress = (pr) => setT(Math.round(clamp((pr - 0.3) / 0.6) * 100) / 100)
+  const onProgress = (pr) => setT(Math.round(clamp((pr - 0.28) / 0.67) * 100) / 100)
   const Diagram = DIAGRAMS[p.diagram]
 
   const layers = [
@@ -31,5 +31,5 @@ export default function RepoScene({ p }) {
     },
   ]
 
-  return <Scene id={p.id} meta={p.meta} note="Synthetic data" layers={layers} bounds={BOUNDS} onProgress={onProgress} length={340} />
+  return <Scene id={p.id} meta={p.meta} note="Synthetic data" layers={layers} bounds={BOUNDS} onProgress={onProgress} length={600} />
 }
