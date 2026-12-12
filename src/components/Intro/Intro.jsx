@@ -1,7 +1,7 @@
 import { useRef } from 'react'
 import './Intro.css'
 import { useFrame, useMeasure } from '../../scroll.js'
-import { reducedMotion } from '../../useInView.js'
+import useInView, { reducedMotion } from '../../useInView.js'
 import { clamp } from '../../pixel.js'
 import { statement, paragraphs, marquee } from './intro.data.js'
 
@@ -13,6 +13,7 @@ export default function Intro() {
   const m = useMeasure(ref)
   const last = useRef(-1)
   const still = reducedMotion()
+  const [marqueeRef, marqueeOn] = useInView('0px')
 
   useFrame((y) => {
     if (still) return
@@ -39,7 +40,7 @@ export default function Intro() {
           {paragraphs.map((p) => <p key={p}>{p}</p>)}
         </div>
       </div>
-      <div className="marquee" aria-hidden="true">
+      <div ref={marqueeRef} className={`marquee ${marqueeOn ? '' : 'is-paused'}`} aria-hidden="true">
         <div className="marquee-run">
           {Array.from({ length: 6 }, (_, i) => <span key={i}>{marquee}</span>)}
         </div>

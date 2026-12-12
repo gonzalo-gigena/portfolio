@@ -4,7 +4,6 @@ import Scene, { SceneTitle } from '../Scene/Scene.jsx'
 import useInView from '../../useInView.js'
 import { bridge as p, validators, boxes, states } from './bridge.data.js'
 import { clamp } from '../../pixel.js'
-import { reducedMotion } from '../../useInView.js'
 
 const BOUNDS = [0, 0.2, 1]
 const ORDER = ['healthy', 'degraded', 'recovered']
@@ -84,12 +83,6 @@ export default function Bridge() {
     f()
     mq.addEventListener('change', f)
     return () => mq.removeEventListener('change', f)
-  }, [])
-  // reduced motion: no scroll scrub, so the health states cycle on a timer instead
-  useEffect(() => {
-    if (!reducedMotion()) return
-    const t = setInterval(() => setState((s) => ORDER[(ORDER.indexOf(s) + 1) % ORDER.length]), 2600)
-    return () => clearInterval(t)
   }, [])
   const onProgress = (pr) => {
     const local = clamp((pr - BOUNDS[1]) / (1 - BOUNDS[1]))

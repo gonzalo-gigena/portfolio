@@ -32,8 +32,8 @@ export default async function curtain(swap) {
   await Promise.all([play(bg, covering, 850, 0), play(fg, covering, 850, 50)])
   swap()
   await new Promise(requestAnimationFrame) // paint the page at its new place before uncovering
-  logo.animate([{ translate: '0 0' }, { translate: '15rem 0' }], { duration: 1250, delay: 100, easing: 'ease-in', fill: 'both' })
-  await Promise.all([play(fg, leaving, 1350, 0), play(bg, leaving, 1350, 50)])
+  logo.animate([{ translate: '0 0' }, { translate: '15rem 0' }], { duration: 650, delay: 50, easing: 'ease-in', fill: 'both' })
+  await Promise.all([play(fg, leaving, 700, 0), play(bg, leaving, 700, 50)])
   root.remove()
   busy = false
 }

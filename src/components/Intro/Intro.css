@@ -26,6 +26,7 @@
   line-height: 1;
   padding-right: 0.35em;
 }
+.marquee.is-paused .marquee-run { animation-play-state: paused; }
 @keyframes marquee { to { transform: translateX(-50%); } }
 
 @media (max-width: 760px) {
