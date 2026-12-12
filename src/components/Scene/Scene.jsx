@@ -3,8 +3,27 @@ import './Scene.css'
 import { onFrame, useMeasure } from '../../scroll.js'
 import { reducedMotion } from '../../useInView.js'
 import { clamp, easeOut } from '../../pixel.js'
+import { quad, quart, vertex } from '../../tear.js'
 
 const W = 0.07 // half-width of a layer handover, in scene progress
+
+// Entries for back-to-back scenes, alternating: 'rise' lifts a 4-point top edge (x = 0/30/70/100%),
+// 'split' opens from a centre seam outwards with a 2-point left and 3-point right edge.
+const RISE = [[0, 1.75, quad], [0.25, 1.75, quad], [0.25, 1.75, quart], [0, 1.75, quad]]
+const SPLIT_L = [[0, 2, quad], [0.2, 1.8, quad]] // top, bottom
+const SPLIT_R = [[0.2, 1.8, quad], [0.25, 1.75, quad], [0, 2, quad]] // top, middle, bottom
+const EDGE = {
+  rise: (e, flip) => {
+    const y = RISE.map((v) => (100 * (1 - vertex(e, v))).toFixed(2))
+    if (flip) y.reverse()
+    return `polygon(0 ${y[0]}%, 30% ${y[1]}%, 70% ${y[2]}%, 100% ${y[3]}%, 100% 100%, 0 100%)`
+  },
+  split: (e) => {
+    const [lt, lb] = SPLIT_L.map((v) => (50 - 50 * vertex(e, v)).toFixed(2))
+    const [rt, rm, rb] = SPLIT_R.map((v) => (50 + 50 * vertex(e, v)).toFixed(2))
+    return `polygon(${lt}% 0, ${rt}% 0, ${rm}% 50%, ${rb}% 100%, ${lb}% 100%)`
+  },
+}
 
 // offset of el's centre inside `root`, ignoring transforms (offsetLeft/Top chain)
 function centreIn(el, root) {
@@ -40,9 +59,19 @@ export default function Scene({ id, meta, layers, bounds, onProgress, length = 4
   const [current, setCurrent] = useState(0)
   const last = useRef(-1)
   const vh = useRef(1)
+  const lastE = useRef(-1)
+  // a scene right after another overlaps its last screen (CSS) and tears in over it
+  const nb = useRef({ prev: null, next: false })
   const refit = () => {
     vh.current = stage.current.offsetHeight
     if (reducedMotion()) return
+    const r = root.current, isScene = (el) => el?.classList.contains('scene')
+    let n = 0
+    for (let s = r.previousElementSibling; isScene(s); s = s.previousElementSibling) n++
+    const kind = n % 2 ? 'rise' : 'split'
+    nb.current = { prev: n ? r.previousElementSibling.querySelector('.scene-stage') : null, next: isScene(r.nextElementSibling), kind, flip: Math.floor(n / 2) % 2 === 1 }
+    if (n) r.dataset.entry = kind
+    lastE.current = -1
     origins.current = layerEls.current.map((el) => (el ? fit(el, stage.current) : '50% 50%'))
     last.current = -1
   }
@@ -82,6 +111,18 @@ export default function Scene({ id, meta, layers, bounds, onProgress, length = 4
     onProgress?.(p)
   }
 
+  // e: 0 → 1 over the screen of scroll before this scene pins. The stage is held at the top while its
+  // edge opens; the scene underneath dims (and, under a rise, drifts up).
+  const enter = (e, off) => {
+    const s = stage.current.style, ps = nb.current.prev.style, { kind, flip } = nb.current
+    s.setProperty('--e', e.toFixed(3))
+    if (e >= 1) { s.clipPath = s.transform = ps.opacity = ps.translate = ''; return }
+    s.clipPath = EDGE[kind](e, flip)
+    s.transform = `translateY(${off.toFixed(1)}px)`
+    ps.opacity = (1 - 0.6 * e).toFixed(3)
+    ps.translate = kind === 'rise' ? `0 ${(-25 * e).toFixed(2)}vh` : ''
+  }
+
   // desktop: scroll drives progress
   useEffect(() => {
     if (stacked) return
@@ -91,7 +132,12 @@ export default function Scene({ id, meta, layers, bounds, onProgress, length = 4
       // the pinned stage's own height, not innerHeight: on phones innerHeight changes every frame
       // while the address bar collapses, which made the progress (and the zoom) shake
       if (y + vh.current < top - 200 || y > top + height + 200) return
-      const p = clamp((y - top) / (height - vh.current))
+      if (nb.current.prev) {
+        const e = clamp((y - top + vh.current) / vh.current)
+        if (e !== lastE.current) { lastE.current = e; enter(e, Math.min(0, y - top)) }
+      }
+      // a scene followed by another finishes one screen early: that screen is the next one's entry
+      const p = clamp((y - top) / (height - vh.current * (nb.current.next ? 2 : 1)))
       if (p === last.current) return
       last.current = p
       apply(p)
@@ -102,6 +148,7 @@ export default function Scene({ id, meta, layers, bounds, onProgress, length = 4
   useEffect(() => {
     if (!stacked) return
     layerEls.current.forEach((el) => { if (el) el.style.cssText = el.firstElementChild.style.transform = '' })
+    stage.current.style.cssText = ''
     onProgress?.(1)
   }, [stacked])
 
@@ -139,7 +186,7 @@ export function SceneTitle({ id, title, line }) {
   return (
     <div className="scene-title" data-zoom>
       <h3 id={`${id}-title`} className="scene-h display">
-        {title.map((t) => <span key={t}>{t}</span>)}
+        {title.map((t, i) => <span key={t} className="scene-hl"><span style={{ '--d': i * 0.08 }}>{t}</span></span>)}
       </h3>
       <p className="scene-line">{line}</p>
     </div>

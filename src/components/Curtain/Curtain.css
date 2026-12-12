@@ -1,0 +1,5 @@
+.curtain { position: fixed; inset: 0; z-index: 1000; }
+.curtain > div { position: absolute; inset: 0; clip-path: polygon(0 0, 0 0, 0 0); }
+.curtain-bg { background: var(--black); }
+.curtain-fg { display: grid; place-items: center; background: var(--signal); }
+.curtain-logo { width: clamp(140px, 21vw, 300px); fill: var(--black); shape-rendering: crispEdges; }

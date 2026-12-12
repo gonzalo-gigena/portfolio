@@ -2,6 +2,7 @@ import { useEffect, useRef } from 'react'
 import Lenis from 'lenis'
 import 'lenis/dist/lenis.css'
 import { reducedMotion } from './useInView.js'
+import curtain from './components/Curtain/Curtain.js'
 
 // Weighted smooth scroll; native scroll under reduced motion and on touch screens (Lenis doesn't smooth touch anyway).
 export const lenis = reducedMotion() || matchMedia('(pointer: coarse)').matches ? null : new Lenis({ lerp: 0.1 })
@@ -55,6 +56,13 @@ export function go(e, id) {
   const el = document.getElementById(id)
   if (!el) return
   e?.preventDefault()
+  // ponytail: only jumps into Selected work get the curtain; widen the check to give every section one
+  if (id === 'work' && !reducedMotion()) return curtain(() => {
+    if (lenis) lenis.scrollTo(el, { immediate: true, force: true })
+    else el.scrollIntoView()
+    el.focus({ preventScroll: true })
+    history.replaceState(null, '', `#${id}`)
+  })
   if (lenis) lenis.scrollTo(el, { duration: 1.4 })
   else el.scrollIntoView()
   el.focus({ preventScroll: true })

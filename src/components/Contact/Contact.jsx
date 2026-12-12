@@ -43,7 +43,7 @@ export default function Contact() {
     <section id="contact" className="contact section" tabIndex={-1} aria-labelledby="contact-title">
       <div className="grid">
         <div className="label-col">
-          <h2 id="contact-title"><span className="mono dim" aria-hidden="true">(06)</span>Contact</h2>
+          <h2 id="contact-title"><span className="mono dim" aria-hidden="true">(04)</span>Contact</h2>
         </div>
       </div>
 

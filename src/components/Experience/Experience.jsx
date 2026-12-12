@@ -31,14 +31,14 @@ function Row({ job, i }) {
   )
 }
 
-// 04 — a hairline chronological table, scannable in five seconds; rows open to three lines each.
+// 03 — a hairline chronological table, scannable in five seconds; rows open to three lines each.
 export default function Experience() {
   return (
     <section id="experience" className="experience section" tabIndex={-1} aria-labelledby="experience-title">
       <div className="grid">
         <PixelHeading id="experience-title" className="section-title display">Experience</PixelHeading>
         <div className="label-col">
-          <p><span className="mono dim" aria-hidden="true">(04)</span>Seven years across backend, frontend and data. Open a row for what the job involved.</p>
+          <p><span className="mono dim" aria-hidden="true">(03)</span>Seven years across backend, frontend and data. Open a row for what the job involved.</p>
         </div>
         <div className="content-col">
           <ol className="ex-list">

@@ -1,6 +1,12 @@
 .scene { position: relative; height: var(--len); background: var(--black); color: var(--white); }
 .scene:focus { outline: none; }
-.scene-stage { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; }
+.scene-stage { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; background: var(--black); }
+/* back-to-back scenes overlap by one screen: the next one tears in over the previous, still pinned */
+.scene:not(.scene--stacked):has(+ .scene) { height: calc(var(--len) + 100vh); height: calc(var(--len) + 100svh); }
+.scene:not(.scene--stacked) + .scene { margin-top: -100vh; margin-top: -100svh; background: none; }
+/* entry motion of the content, separate from the zoom transform (--e: 0 → 1 while the edge opens) */
+.scene[data-entry='rise'] .scene-layer { translate: 0 calc((1 - var(--e, 1)) * 30vh); }
+.scene[data-entry='split'] .scene-layer { scale: calc(1.12 - 0.12 * var(--e, 1)); }
 .scene-layer {
   position: absolute;
   inset: 0;
@@ -18,6 +24,9 @@
 
 .scene-title { display: grid; gap: clamp(28px, 4vw, 56px); width: 100%; }
 .scene-h { display: grid; font-size: clamp(64px, 14.5vw, 260px); }
+/* masked line reveal during the entry, line by line (--d) */
+.scene-hl { display: block; overflow: hidden; padding-bottom: 0.2em; margin-bottom: -0.2em; }
+.scene-hl > span { display: block; translate: 0 calc(clamp(0, (0.85 - var(--e, 1) + var(--d, 0)) * 2.5, 1) * 105%); }
 .scene-line { justify-self: end; max-width: 36ch; font-size: clamp(16px, 1.35vw, 19px); line-height: 1.38; letter-spacing: -0.012em; color: rgba(255, 255, 255, 0.78); margin-right: 6vw; }
 
 /* stacked: phones and reduced motion. No pinning; layers follow each other in normal flow. */

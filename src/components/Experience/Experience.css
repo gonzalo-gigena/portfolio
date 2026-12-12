@@ -1,3 +1,4 @@
+.section-title { grid-column: 1 / -1; font-size: clamp(60px, 12vw, 216px); margin-bottom: clamp(56px, 7vw, 112px); }
 .ex-list { border-top: 1px solid var(--ink); }
 .ex-row { border-bottom: 1px solid var(--line); }
 .ex-head {
