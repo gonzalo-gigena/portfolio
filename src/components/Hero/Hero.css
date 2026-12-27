@@ -35,5 +35,5 @@
   .hero-grid { padding-top: 64px; row-gap: 24px; }
   .hero-intro { grid-column: 1 / -1; font-size: 19px; }
   .hero-side { grid-column: 1 / -1; justify-self: start; text-align: left; grid-template-columns: auto auto; column-gap: 20px; }
-  .hero-stack { grid-column: 1 / -1; margin-top: 0; font-size: 10px; }
+  .hero-stack { grid-column: 1 / -1; margin-top: 0; }
 }

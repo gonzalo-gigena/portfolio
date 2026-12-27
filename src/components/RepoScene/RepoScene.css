@@ -2,4 +2,5 @@
 .rs-fig { width: 100%; display: flex; justify-content: space-between; gap: 16px; padding-bottom: 14px; border-bottom: 1px solid rgba(255, 255, 255, 0.16); }
 .rs-fig a { display: inline-flex; gap: 6px; align-items: center; }
 .rs-fig a:hover { color: rgba(255, 255, 255, 0.7); }
+@media (max-width: 760px) { .rs-fig { gap: 8px; } }
 .rs-cap { justify-self: start; max-width: 60ch; font-size: 15px; line-height: 1.45; color: rgba(255, 255, 255, 0.72); }

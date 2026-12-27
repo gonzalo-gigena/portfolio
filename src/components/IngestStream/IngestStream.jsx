@@ -10,7 +10,7 @@ export default function IngestStream({ t }) {
   return (
     <figure className="is" aria-label="Synthetic ingest request: four lines accepted into JetStream, two rejected">
       <div className="is-term">
-        <p className="is-bar mono"><span>POST /v1/logs · NDJSON</span><span>Bearer obs_demo…</span></p>
+        <p className="is-bar mono code"><span>POST /v1/logs · NDJSON</span><span>Bearer obs_demo…</span></p>
         <ol className="is-lines mono">
           {lines.map((l, i) => (
             <li key={i} className={`${i < n ? 'is-on' : ''} ${l.ok ? 'is-ok' : 'is-err'}`}>
@@ -20,7 +20,7 @@ export default function IngestStream({ t }) {
             </li>
           ))}
         </ol>
-        <p className="is-res mono">{done ? `202 Accepted · {"accepted":${ok},"rejected_count":${seen.length - ok}}` : 'validating…'}</p>
+        <p className="is-res mono code">{done ? `202 Accepted · {"accepted":${ok},"rejected_count":${seen.length - ok}}` : 'validating…'}</p>
       </div>
       <div className="is-side">
         <div className="is-box">

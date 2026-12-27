@@ -1,7 +1,7 @@
 .pipe {
   --pipe-ink: currentColor;
   --pipe-line: color-mix(in srgb, currentColor 22%, transparent);
-  --pipe-dim: color-mix(in srgb, currentColor 48%, transparent);
+  --pipe-dim: color-mix(in srgb, currentColor 62%, transparent);
   display: flex;
   align-items: stretch;
   width: 100%;
@@ -24,7 +24,8 @@
 .pipe-dot { width: 7px; height: 7px; border-radius: 50%; border: 1px solid currentColor; transition: background 0.4s, border-color 0.4s; }
 .pipe-stage.is-on .pipe-dot { background: var(--signal); border-color: var(--signal); }
 .pipe-name { font-size: 16px; font-weight: 600; letter-spacing: -0.02em; line-height: 1.12; margin-top: auto; }
-.pipe-sub, .pipe-extra { font-size: 10px; letter-spacing: 0.06em; color: var(--pipe-dim); }
+.pipe-sub, .pipe-extra { font-size: 11px; letter-spacing: 0.04em; }
+.is-on > .pipe-sub, .is-on > .pipe-extra { color: var(--pipe-dim); } /* idle stages are already dim */
 .pipe-extra { border-top: 1px dashed var(--pipe-line); padding-top: 7px; }
 
 .pipe-edge { flex: 1 1 0; min-width: 18px; align-self: center; height: 1px; position: relative; background: var(--pipe-line); transition: background 0.6s; }

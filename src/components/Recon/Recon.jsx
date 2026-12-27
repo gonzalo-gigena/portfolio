@@ -8,12 +8,12 @@ export default function Recon({ t }) {
   const matched = done.filter((r) => r.line).length
   return (
     <figure className="rc" aria-label="Synthetic reconciliation run: four matches, one exception">
-      <div className="rc-head mono"><span>Kafka · payments.events</span><span>Rule</span><span>Settlement file</span></div>
+      <div className="rc-head mono"><span className="mono code">Kafka · payments.events</span><span>Rule</span><span>Settlement file</span></div>
       {rows.map((r, i) => (
         <div key={r.ev} className={`rc-row ${i < n ? 'is-on' : ''} ${r.line ? '' : 'is-exc'}`}>
-          <span className="rc-cell"><span className="mono">{r.ev}</span><b>{r.amt}</b></span>
+          <span className="rc-cell"><span className="mono code">{r.ev}</span><b>{r.amt}</b></span>
           <span className="rc-link"><i /><span className="rc-tag mono">{r.rule}</span></span>
-          <span className="rc-cell"><span className="mono">{r.line ?? 'no settlement line'}</span><span className="rc-why mono">{i < n ? r.why : ''}</span></span>
+          <span className="rc-cell"><span className="mono code">{r.line ?? 'no settlement line'}</span><span className="rc-why mono">{i < n ? r.why : ''}</span></span>
         </div>
       ))}
       <p className="rc-foot mono">

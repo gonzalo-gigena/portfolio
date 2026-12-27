@@ -35,7 +35,7 @@ export default function Dashboard() {
           <ul className="dash-bars">
             {durations.map((d) => (
               <li key={d.name}>
-                <span className="mono dim">{d.name}</span>
+                <span className="mono code dim">{d.name}</span>
                 <span className="dash-bar"><i style={{ width: `${(d.min / maxMin) * 100}%` }} /></span>
                 <span className="mono">{d.min.toFixed(1)}</span>
               </li>
@@ -43,13 +43,13 @@ export default function Dashboard() {
           </ul>
         </section>
 
-        <section className="dash-card">
+        <section className="dash-card dash-card--extra">
           <span className="dash-card-head"><span>Coverage by service</span><span className="mono dim">line %</span></span>
           <table className="dash-table">
             <tbody>
               {coverage.map((c) => (
                 <tr key={c.service}>
-                  <td className="mono dim">{c.service}</td>
+                  <td className="mono code dim">{c.service}</td>
                   <td>{c.pct}%</td>
                   <td className="mono dim">{c.delta}</td>
                 </tr>
@@ -58,7 +58,6 @@ export default function Dashboard() {
           </table>
         </section>
       </div>
-      <figcaption className="dash-cap mono">Illustrative recreation · synthetic data</figcaption>
     </figure>
   )
 }

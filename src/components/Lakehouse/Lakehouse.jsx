@@ -19,7 +19,7 @@ export default function Lakehouse() {
       name: 'Pipeline',
       node: (
         <div className="lh-diagram">
-          <p className="lh-fig mono"><span>Fig. 02 — Telemetry pipeline</span><span className="dim">{active} / 5 stages live</span></p>
+          <p className="lh-fig mono"><span>Fig. 01 — Telemetry pipeline</span><span className="dim">{active} / 5 stages live</span></p>
           <Pipeline active={active} />
           <p className="lh-cap">{p.caption}</p>
         </div>

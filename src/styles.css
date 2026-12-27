@@ -63,6 +63,8 @@ html { scrollbar-width: thin; scrollbar-color: rgba(0, 0, 0, 0.35) transparent; 
   letter-spacing: 0.08em;
   text-transform: uppercase;
 }
+/* identifiers and payloads keep their own case */
+.mono.code { letter-spacing: 0; text-transform: none; }
 .dim { color: var(--ink-2); }
 .dark .dim { color: rgba(255, 255, 255, 0.62); }
 

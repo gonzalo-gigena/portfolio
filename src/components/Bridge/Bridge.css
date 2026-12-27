@@ -1,6 +1,6 @@
 .br-diagram { width: min(1100px, 100%); display: grid; gap: 20px; }
 .br-head { display: flex; justify-content: space-between; gap: 16px; padding-bottom: 14px; border-bottom: 1px solid rgba(255, 255, 255, 0.16); }
-.br-states { display: flex; gap: 18px; color: rgba(255, 255, 255, 0.4); }
+.br-states { display: flex; gap: 18px; color: rgba(255, 255, 255, 0.62); }
 .br-states li { display: inline-flex; align-items: center; gap: 7px; transition: color 0.3s; }
 .br-states .is-on { color: var(--white); }
 .br-states i { width: 7px; height: 7px; border-radius: 50%; background: var(--signal); }
@@ -25,9 +25,12 @@
 .topo-v.is-weak circle:first-child { stroke-dasharray: 3 3; stroke: rgba(255, 255, 255, 0.6); }
 .topo-ok { fill: var(--signal); }
 
-.topo--v .topo-label { font-size: 22px; }
-.topo--v .topo-sub, .topo--v .topo-cap { font-size: 16px; }
+.topo--v .topo-label { font-size: 14.5px; }
+.topo--v .topo-sub, .topo--v .topo-cap { font-size: 12.5px; letter-spacing: 0; }
 
+@media (min-width: 761px) and (max-width: 1100px) {
+  .topo-sub, .topo-cap { font-size: 15.5px; letter-spacing: 0; }
+}
 @media (max-width: 760px) {
   .br-head { flex-direction: column; }
   .topo { max-height: none; }

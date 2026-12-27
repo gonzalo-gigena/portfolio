@@ -12,4 +12,16 @@ export default function useInView(margin = '100px') {
   return [ref, inView]
 }
 
+// true on phones; diagrams switch to a layout drawn at phone size
+export function useNarrow() {
+  const [narrow, setNarrow] = useState(() => matchMedia('(max-width: 760px)').matches)
+  useEffect(() => {
+    const mq = matchMedia('(max-width: 760px)')
+    const f = () => setNarrow(mq.matches)
+    mq.addEventListener('change', f)
+    return () => mq.removeEventListener('change', f)
+  }, [])
+  return narrow
+}
+
 export const reducedMotion = () => typeof matchMedia !== 'undefined' && matchMedia('(prefers-reduced-motion: reduce)').matches
