@@ -5,8 +5,9 @@ import { reducedMotion } from './useInView.js'
 import curtain from './components/Curtain/Curtain.js'
 
 // Weighted smooth scroll; native scroll under reduced motion and on touch screens (Lenis doesn't smooth touch anyway).
-export const lenis = reducedMotion() || matchMedia('(pointer: coarse)').matches ? null : new Lenis({ lerp: 0.1 })
-if (import.meta.env.DEV) {
+const ssr = typeof window === 'undefined' // prerender.js imports this in Node
+export const lenis = ssr || reducedMotion() || matchMedia('(pointer: coarse)').matches ? null : new Lenis({ lerp: 0.1 })
+if (import.meta.env.DEV && !ssr) {
   // dev-only: scripted scroll checks (?y=1234 jumps there after load)
   window.__lenis = lenis
   const y = +new URLSearchParams(location.search).get('y')
@@ -22,7 +23,7 @@ const loop = (t) => {
   for (const fn of subs) fn(y, t)
   requestAnimationFrame(loop)
 }
-requestAnimationFrame(loop)
+if (!ssr) requestAnimationFrame(loop)
 
 export function useFrame(fn) {
   const ref = useRef(fn)

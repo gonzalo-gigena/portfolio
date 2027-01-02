@@ -186,7 +186,7 @@ export function SceneTitle({ id, title, line }) {
   return (
     <div className="scene-title" data-zoom>
       <h3 id={`${id}-title`} className="scene-h display">
-        {title.map((t, i) => <span key={t} className="scene-hl"><span style={{ '--d': i * 0.08 }}>{t}</span></span>)}
+        {title.map((t, i) => <span key={t} className="scene-hl"><span style={{ '--d': i * 0.08 }}>{i ? ` ${t}` : t}</span></span>)}
       </h3>
       <p className="scene-line">{line}</p>
     </div>
