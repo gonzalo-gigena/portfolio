@@ -18,7 +18,12 @@
 .ex-toggle::after { transform: rotate(90deg); }
 .ex-row.is-open .ex-toggle::after { transform: rotate(0deg); }
 .ex-head:hover .ex-role strong { text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; }
-.ex-points[hidden] { display: none; }
+.ex-scramble { position: relative; }
+.ex-scramble[data-noise] { -webkit-text-fill-color: transparent; }
+.ex-scramble[data-noise]::after { content: attr(data-noise); position: absolute; left: 0; top: 0; width: 100%; overflow-x: clip; line-height: normal; white-space: pre; pointer-events: none; -webkit-text-fill-color: currentColor; }
+.ex-panel { display: grid; grid-template-rows: 0fr; visibility: hidden; transition: grid-template-rows 0.4s var(--ease-out), visibility 0.4s; }
+.ex-row.is-open .ex-panel { grid-template-rows: 1fr; visibility: visible; }
+.ex-clip { min-height: 0; overflow: hidden; }
 .ex-points { display: grid; gap: 6px; padding: 0 0 26px calc(170px + var(--gutter)); max-width: calc(170px + var(--gutter) + 64ch); }
 .ex-points li { font-size: 15px; line-height: 1.45; color: var(--ink-2); padding-left: 16px; position: relative; }
 .ex-points li::before { content: ''; position: absolute; left: 0; top: 0.68em; width: 6px; height: 1px; background: currentColor; }

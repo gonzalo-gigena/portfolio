@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import './Experience.css'
 import PixelHeading from '../PixelHeading/PixelHeading.jsx'
 import Odometer from '../Odometer/Odometer.jsx'
+import rescramble from '../../scramble.js'
 import { jobs, record } from './experience.data.js'
 
 function Row({ job, i }) {
@@ -14,19 +15,30 @@ function Row({ job, i }) {
     return () => io.disconnect()
   }, [])
   const id = `job-${i}`
+  // Rows stay open after the pointer leaves: collapsing one above would slide the list out from under the cursor.
+  // Mouse only: on touch, enter fires before click and the tap would open then close.
+  const onEnter = (e) => {
+    if (e.pointerType !== 'mouse') return
+    setOpen(true)
+    ref.current.querySelectorAll('.ex-scramble').forEach(rescramble)
+  }
   return (
-    <li ref={ref} className={`ex-row ${open ? 'is-open' : ''}`}>
+    <li ref={ref} className={`ex-row ${open ? 'is-open' : ''}`} onPointerEnter={onEnter}>
       <button type="button" className="ex-head" aria-expanded={open} aria-controls={id} onClick={() => setOpen(!open)}>
         <span className="ex-dates mono">
           <Odometer value={job.from} run={seen} /> — {/\d/.test(job.to) ? <Odometer value={job.to} run={seen} /> : job.to}
         </span>
-        <span className="ex-role"><strong>{job.role}</strong> <span className="dim">{job.company}</span></span>
-        <span className="ex-place mono dim">{job.place}</span>
+        <span className="ex-role"><strong className="ex-scramble">{job.role}</strong> <span className="ex-scramble dim">{job.company}</span></span>
+        <span className="ex-place mono dim"><span className="ex-scramble">{job.place}</span></span>
         <span className="ex-toggle" aria-hidden="true" />
       </button>
-      <ul id={id} className="ex-points" hidden={!open}>
-        {job.points.map((pt) => <li key={pt}>{pt}</li>)}
-      </ul>
+      <div id={id} className="ex-panel">
+        <div className="ex-clip">
+          <ul className="ex-points">
+            {job.points.map((pt) => <li key={pt}>{pt}</li>)}
+          </ul>
+        </div>
+      </div>
     </li>
   )
 }
